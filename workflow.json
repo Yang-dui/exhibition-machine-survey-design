@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "展机调研平台 · 业务工作流",
+    "subtitle": "从收集展会到看板导出的全流程 · 三泳道六阶段",
+    "visual_preset": "fanuc",
+    "quality_profile": "showcase",
+    "animation": "trace",
+    "views": [
+      { "id": "setup", "label": "立项与提醒", "focus": ["collect_exhibition", "upload_catalog", "remind"] },
+      { "id": "research", "label": "担当调研填表", "focus": ["view_history", "fill_form", "upsert"] },
+      { "id": "output", "label": "汇总与导出", "focus": ["aggregate", "dashboard"] }
+    ]
+  },
+  "lanes": [
+    { "id": "admin", "label": "主管理员 · 中后台" },
+    { "id": "system", "label": "系统 · 云端" },
+    { "id": "sales", "label": "销售担当 · 前端" }
+  ],
+  "phases": [
+    { "id": "p1", "label": "立项期 · 提前半年", "fromCol": 0, "toCol": 1 },
+    { "id": "p2", "label": "调研期 · 展前 3-6 个月", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "p3", "label": "汇总期 · 展后输出", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["collect_exhibition", "remind", "view_history", "fill_form", "upsert", "aggregate", "dashboard"],
+  "nodes": [
+    { "id": "collect_exhibition", "lane": "admin", "col": 0, "type": "backend", "width": 96, "height": 68, "label": "收集展会", "sublabel": "全年展会 · 4档分类", "tag": "手动维护" },
+    { "id": "upload_catalog", "lane": "admin", "col": 1, "type": "database", "width": 96, "height": 68, "label": "上传展商名录", "sublabel": "四大展+华南重点", "tag": "附加项" },
+    { "id": "remind", "lane": "system", "col": 1, "type": "external", "width": 96, "height": 68, "label": "定时提醒", "sublabel": "每月1号自动触发", "tag": "提前半年" },
+    { "id": "view_history", "lane": "sales", "col": 2, "type": "frontend", "width": 96, "height": 68, "label": "查往年展机", "sublabel": "找差距 · 对标竞品", "tag": "红黄灯" },
+    { "id": "fill_form", "lane": "sales", "col": 3, "type": "frontend", "width": 96, "height": 68, "label": "填12字段表单", "sublabel": "下拉为主 · 减负担", "tag": "覆盖式更新" },
+    { "id": "upsert", "lane": "system", "col": 3, "type": "backend", "width": 96, "height": 68, "label": "覆盖式写入", "sublabel": "唯一键自动覆盖", "tag": "不重复" },
+    { "id": "aggregate", "lane": "admin", "col": 4, "type": "backend", "width": 96, "height": 68, "label": "汇总校验", "sublabel": "实时汇总 · 规则校验", "tag": "中后台" },
+    { "id": "dashboard", "lane": "admin", "col": 5, "type": "backend", "width": 96, "height": 68, "label": "看板 + 导出", "sublabel": "四看板 · Excel", "tag": "月度输出" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "collect_exhibition", "to": "remind", "variant": "emphasis", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "id": "e2", "from": "upload_catalog", "to": "remind", "variant": "dashed", "role": "branch", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "id": "e3", "from": "remind", "to": "view_history", "variant": "emphasis", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "id": "e4", "from": "view_history", "to": "fill_form" },
+    { "id": "e5", "from": "fill_form", "to": "upsert", "variant": "emphasis", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "id": "e6", "from": "upsert", "to": "aggregate", "variant": "emphasis", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "id": "e7", "from": "aggregate", "to": "dashboard" }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "主路径（一次展会）",
+      "items": [
+        "主管理员收集全年展会",
+        "cron 每月 1 号提醒担当",
+        "担当查往年找差距 → 填表 → 覆盖写入",
+        "中后台汇总校验 → 看板 + Excel 导出"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "关键机制",
+      "items": [
+        "展商名录仅四大展 + 华南重点需获取",
+        "唯一键覆盖式更新，不重复不重填",
+        "红黄灯状态条自动变色"
+      ]
+    }
+  ]
+}

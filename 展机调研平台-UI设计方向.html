@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="BxN655MjcYYw11dUBPFDYw">
+<head data-page-node-id="5VUMqnBKClGRsluaFbClbs">
+<meta charset="UTF-8" data-page-node-id="jTMvXCSs46OVHnUMUbcnVL"><meta name="author" content="Yangdui">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="fpo6Rk2kFfHRnCMiVxmS4J">
+<title>展机调研平台 · UI 设计方向</title>
+<style>
+  /* 改这里 = 换整套配色（只需改下面几个变量）*/
+  :root{
+    --bg:#f5f5f7;
+    --card:#ffffff;
+    --card-2:#fafafa;
+    --text:#1d1d1f;
+    --text-2:#6e6e73;
+    --line:#e8e8ed;
+    --brand:#ffcc00;
+    --brand-text:#0d0d0f;
+    --green:#2e9e4f;
+    --red:#d93025;
+    --amber:#e8a33d;
+    --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+    --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    --radius:12px;
+  }
+  [data-theme="dark"]{
+    --bg:#0d0d0f;
+    --card:#1c1c1e;
+    --card-2:#232326;
+    --text:#f5f5f7;
+    --text-2:#a1a1a6;
+    --line:#2c2c2e;
+    --brand:#ffcc00;
+    --brand-text:#0d0d0f;
+    --green:#34c759;
+    --red:#ff453a;
+    --amber:#ffd60a;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 1px 2px rgba(0,0,0,.3);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:48px 24px 96px;}
+  header.top{
+    padding:16px 0 40px;
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;color:var(--text-2);
+    letter-spacing:.4px;text-transform:uppercase;
+  }
+  .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);}
+  h1{
+    font-size:40px;line-height:1.15;margin:12px 0 8px;font-weight:700;letter-spacing:-.5px;
+  }
+  .subtitle{font-size:17px;color:var(--text-2);margin:0 0 24px;}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:8px;
+  }
+  .meta span{
+    font-size:12px;color:var(--text-2);
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:4px 12px;
+  }
+  .theme-bar{
+    position:sticky;top:0;z-index:10;
+    display:flex;justify-content:flex-end;gap:8px;
+    padding:12px 24px;background:color-mix(in srgb,var(--bg) 82%,transparent);
+    backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid var(--line);
+  }
+  .theme-btn{
+    font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    border:1px solid var(--line);border-radius:20px;padding:6px 14px;
+    background:var(--card);color:var(--text);
+    transition:all .15s ease;
+  }
+  .theme-btn.active{background:var(--brand);color:var(--brand-text);border-color:var(--brand);}
+  .theme-btn:hover{transform:translateY(-1px);}
+
+  section.block{margin-top:40px;}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .sec-num{
+    width:32px;height:32px;border-radius:8px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--brand);color:var(--brand-text);font-weight:700;font-size:15px;
+  }
+  .sec-title{font-size:24px;font-weight:700;letter-spacing:-.3px;margin:0;}
+  .sec-desc{font-size:14px;color:var(--text-2);margin:0 0 4px;}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .card + .card{margin-top:16px;}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;}
+  thead th{
+    font-size:12px;font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.4px;
+    background:var(--card-2);
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  td:first-child{font-weight:600;color:var(--text);}
+  .w-num{width:44px;text-align:center;color:var(--text-2);font-variant-numeric:tabular-nums;}
+
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:20px;line-height:1.6;}
+  .pill.green{background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green);}
+  .pill.red{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red);}
+  .pill.amber{background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber);}
+  .pill.brand{background:var(--brand);color:var(--brand-text);}
+
+  .color-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .swatch{width:26px;height:26px;border-radius:8px;flex:none;border:1px solid var(--line);}
+  .field-map{font-size:13px;color:var(--text-2);}
+  .field-map b{color:var(--text);}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:720px){.grid-2{grid-template-columns:1fr;}}
+
+  .note{
+    margin-top:24px;padding:16px 18px;border-left:3px solid var(--brand);
+    background:var(--card-2);border-radius:8px;font-size:14px;color:var(--text-2);
+  }
+  .note b{color:var(--text);}
+  footer{margin-top:56px;font-size:12px;color:var(--text-2);text-align:center;}
+</style>
+</head>
+<body data-page-node-id="PQRaWu2MktkMkRe5Jmt3EC">
+<div class="theme-bar" data-page-node-id="jjNgdpBGV0gI0GaqDjwNyW">
+  <button class="theme-btn active" data-t="light" onclick="setTheme('light')" data-page-node-id="ci0jgsuHRwDHBQFdzXSOBU">浅色</button>
+  <button class="theme-btn" data-t="dark" onclick="setTheme('dark')" data-page-node-id="XPmaPNV3ufgLRGwJMPmt4c">深色</button>
+</div>
+
+<div class="wrap" data-page-node-id="xRGbVG4m0Ev6f9diXCe4Yn">
+  <header class="top" data-page-node-id="NSM0EN3Da33Ik9yH6pACdh">
+    <div class="kicker" data-page-node-id="O0l3GaI16VNg8J4Eg5vqqV"><span class="dot" data-page-node-id="dBGlQlLBrNhAeMbUi1dSbV"></span>展机调研平台 · 阶段2 设计</div>
+    <h1 data-page-node-id="60G2lCoGTBLSCD9l98b1Bx">UI 设计方向</h1>
+    <p class="subtitle" data-page-node-id="7GkFKqRTWy05K5VYfVD3TG">经 grill 逐项确认，共 30 项决策。本文档是阶段 3 后端开发与阶段 4 前端实现的唯一设计依据。</p>
+    <div class="meta" data-page-node-id="3NHInUpbP85NuCMTvCcxit">
+      <span data-page-node-id="dYpaQV1WxDNhZ7YmZrgnPd">版本 v1.0</span>
+      <span data-page-node-id="K975IKcoPesxAJp7M8R7sB">2026-09-03</span>
+      <span data-page-node-id="6yUOy8jLdvvsxF7vMXQsXQ">设计语言 · 苹果风格</span>
+      <span data-page-node-id="mSFmKePZyuQoqgv33Ie4L9">主题 · 双主题可切换</span>
+    </div>
+  </header>
+
+  <!-- 01 全局 -->
+  <section class="block" data-page-node-id="a1qt6kVpeRlzHGDe9UEi3x">
+    <div class="sec-head" data-page-node-id="XpdAofiSC65tdz7pjyUtJa">
+      <div class="sec-num" data-page-node-id="tQMDgfPKRFExGDoHDh0urd">01</div>
+      <div data-page-node-id="sh3sq6wkzGCRhaxUCADYI3">
+        <h2 class="sec-title" data-page-node-id="SVZwNKv9N3nGEKo8okJDn5">全局设定</h2>
+        <p class="sec-desc" data-page-node-id="SXReM9UnsJ4CDUOfdBK5R8">贯穿两端的基础决策</p>
+      </div>
+    </div>
+    <div class="card" data-page-node-id="racGZQEL7aBBJTTFcAnZ9F">
+      <table data-page-node-id="QhCdVHu5a4aU6BGggc3F2f">
+        <thead data-page-node-id="P8ULzUJ8evQruMOpYHYsFD"><tr data-page-node-id="K9Z45DvMUDkS3VdavKL1U9"><th style="width:44px" data-page-node-id="7Ow3fKnUlBVYlvdSjeK6BC">#</th><th style="width:180px" data-page-node-id="uMuwuBPrHvrFEzVxlScm23">决策项</th><th data-page-node-id="wXlOI9DNqtaimmSaEDcSkR">结论</th></tr></thead>
+        <tbody data-page-node-id="NicG2Ie5wfBfHJwcgh6YaH">
+          <tr data-page-node-id="Rj0EifNzCoDDBJLTynQzhc"><td class="w-num" data-page-node-id="AniASNyMR4HREw0CGlenBx">1</td><td data-page-node-id="obbqHBSvDWgc5RiC04AKqW">响应式</td><td data-page-node-id="FCpqYfvEyUwNABlkyCiOlh">移动优先，两端都要。同一套系统两套布局。</td></tr>
+          <tr data-page-node-id="o6YbBUx97IX0DZmqSy3FH6"><td class="w-num" data-page-node-id="hFJ7Gi2Bqg0fphd3IIL6b6">2</td><td data-page-node-id="AvB4H5Q50YuGQPsf4W413o">主题</td><td data-page-node-id="SRqbQbesGuibxNlIUR9K7Z">浅色（白底 + FANUC 黄强调）/ 深色（黑底黄字）双主题，可切换。</td></tr>
+          <tr data-page-node-id="VJdsTWxtRwJ7z7FfTZgaeq"><td class="w-num" data-page-node-id="oDpRb3GPPQgYMJdsX41BQj">3</td><td data-page-node-id="hs5ydjQSleoK8yk6rVfB9I">默认主题</td><td data-page-node-id="uaKATktIG0r16MdGxakAug">分角色：管理员端默认深色（看板大屏感），担当端默认浅色（现场填表清晰）。两端都留切换开关。</td></tr>
+          <tr data-page-node-id="kuvxdUIDklgkAKnlKSSAGB"><td class="w-num" data-page-node-id="flP8asZslf00sNXdA15gWU">4</td><td data-page-node-id="uy1Z8mGgunqpUGKC8AYB8W">状态色</td><td data-page-node-id="E9EFFnaB9Wp3oFaI9UsLeN">
+            <div class="color-row" data-page-node-id="9hSP1spDfUMvpGMYaFcGaq">
+              <span class="pill green" data-page-node-id="K9IBTlwhgRstZUH56qtyUi">绿 · 达标 / 确认 / 参展</span>
+              <span class="pill red" data-page-node-id="ePM5uThasvE2kJOIsnxGC8">红 · 未达标</span>
+              <span class="pill amber" data-page-node-id="O2hytWUjq84NFviisrCT2X">黄橙 · 待定 / 待确认</span>
+            </div>
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 02 设计语言 -->
+  <section class="block" data-page-node-id="FTLKyvd0XQA1dnB6dkTOxF">
+    <div class="sec-head" data-page-node-id="CmK9KY392U7SMoeiSvprwr">
+      <div class="sec-num" data-page-node-id="Zn2jEg0SW60TOZj9Quoz2X">02</div>
+      <div data-page-node-id="e0tLeiw9Tiy83qcSnydlHb">
+        <h2 class="sec-title" data-page-node-id="tUbqbiNLnUPmV8BEcj1hht">设计语言</h2>
+        <p class="sec-desc" data-page-node-id="nqqYXt4skZT8ThXlEftcLo">视觉风格的底座 —— 参考苹果设计语言</p>
+      </div>
+    </div>
+    <div class="card" data-page-node-id="G4Giv7a5k5RjetahCmzXlA">
+      <table data-page-node-id="JqZKLruNDF4jtyPuGi4cyW">
+        <thead data-page-node-id="8CI5E5YjQclJvlh0CJhylH"><tr data-page-node-id="JUUQChRN5aVhYi6QFJqBOO"><th style="width:44px" data-page-node-id="St6Q1ZuPxufUhdbCQhKxss">#</th><th style="width:180px" data-page-node-id="lGADiqaq0J3vXbgYXVnsaz">决策项</th><th data-page-node-id="3eaqjvCBAUQEGbJY6hqfGE">结论</th></tr></thead>
+        <tbody data-page-node-id="6hkMUD9LIdbfpn3kcBQAEK">
+          <tr data-page-node-id="WjZGl5BrzFzGkwE3KjLRW4"><td class="w-num" data-page-node-id="2HA3v83OU8tiGeORtu2y5w">5</td><td data-page-node-id="fVIGhsxPQkdGfwPG5qXqdg">整体风格</td><td data-page-node-id="32pF3tQsBEk4oSdpHLeruy">苹果设计语言：克制配色、大量留白、柔和圆角、清晰字体层级、单一强调色（FANUC 黄）。</td></tr>
+          <tr data-page-node-id="su6hM4NVXRDiuL2cejCf9k"><td class="w-num" data-page-node-id="Ds57uC5SDCUQRPVJhYRNcG">6</td><td data-page-node-id="5YvxEz2LT8VZ7UVPb8KCv3">字体</td><td data-page-node-id="22q6uYgBnal0DwEOAPpeD8">系统字体栈：苹方 PingFang SC + 微软雅黑兜底；数字用 SF Pro / Segoe UI。零加载零依赖。</td></tr>
+          <tr data-page-node-id="Kd9BDaBVWs3SP3LkOU9gPA"><td class="w-num" data-page-node-id="bjVTRn1EEwp4tzFZxFzgLC">7</td><td data-page-node-id="lecRZ5GaLnJWG3EaVmmUkz">层次质感</td><td data-page-node-id="ddWL0DBhcTz83wXZythLRi">
+            浅色 <span class="pill" style="background:var(--card-2);border:1px solid var(--line)" data-page-node-id="AioDhaEYJcKD5cGE6PIM43">#f5f5f7 灰底</span> + 白卡片；
+            深色 <span class="pill" style="background:#0d0d0f;color:#f5f5f7;border:1px solid var(--line)" data-page-node-id="1rrRTAxZrWGzKSqwpjqbwm">#0d0d0f 黑底</span> + <span class="pill" style="background:#1c1c1e;color:#f5f5f7;border:1px solid var(--line)" data-page-node-id="XVsVT7mZlFBoDXxgemFn4E">#1c1c1e 卡片</span>；
+            圆角 12px，靠明度差分区，不靠重边框。
+          </td></tr>
+          <tr data-page-node-id="paRwBSnibRkBFLgAda13DZ"><td class="w-num" data-page-node-id="F5P43AQ8vjflCvwV4rNyL3">8</td><td data-page-node-id="oSAIvw7gLgtJQJ9dSOlum6">图标</td><td data-page-node-id="25vRGAmsXZJXyqgYFZCMxI">细线性（1.5px）常态，选中态实心填充 FANUC 黄；内联 SVG，零 CDN 依赖。</td></tr>
+          <tr data-page-node-id="MbbrvPRoFQV0rVCawAftux"><td class="w-num" data-page-node-id="p16PomDICBPCmPWRYT8Zqw">9</td><td data-page-node-id="cyvkB5eK82IgCgEYv52K9Y">主按钮</td><td data-page-node-id="daDl6FStBCVm5ma7omhp7W">FANUC 黄 <span class="pill brand" data-page-node-id="2mrbuONvzStYcKnlF3CfKW">#FFCC00 实心 + 黑字</span> 全局唯一；次按钮灰底描边。浅深两套主题通用，不随主题反色。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 03 担当端 -->
+  <section class="block" data-page-node-id="2mA9rRz8TcPGs75Jhv1CtD">
+    <div class="sec-head" data-page-node-id="I1QwK9EzieQJ5fvPCG4gxK">
+      <div class="sec-num" data-page-node-id="7seNij6llrnKP7krZvPC7d">03</div>
+      <div data-page-node-id="2SdMA8yJaTgdV0bJxQdtMG">
+        <h2 class="sec-title" data-page-node-id="egYMoSUSHvBfARcBPNefJX">担当端（手机）</h2>
+        <p class="sec-desc" data-page-node-id="hPPyQM9AmACCWZaAN3feKI">横屏优先设计，再增加竖屏单手填报</p>
+      </div>
+    </div>
+    <div class="card" data-page-node-id="mVhL1pZmfMELeqW5b1XjJj">
+      <table data-page-node-id="BC526xWNGcCfM0xlTnUOvF">
+        <thead data-page-node-id="WGMRIqKgdaaR50CdnLJ833"><tr data-page-node-id="vZK25ZFqQ1TSzVz125GD4W"><th style="width:44px" data-page-node-id="j7jGoKZ5RXeRVeIsKCGZjP">#</th><th style="width:180px" data-page-node-id="TJChjcCHqmdNzIu0Emq0zb">决策项</th><th data-page-node-id="GRd5JpdGXDEFz2dMPpDMNE">结论</th></tr></thead>
+        <tbody data-page-node-id="MtLEkvEAICEUdsPXf2DCxm">
+          <tr data-page-node-id="jnCKMBy3dbJj3HaJgrA85T"><td class="w-num" data-page-node-id="jwWN2fV2So8DUk0KO3a1pO">10</td><td data-page-node-id="GipnBYnSbL72DcbuRXWo30">首屏</td><td data-page-node-id="MztwAuRLBdw58Hsi6ACHjB">展会总览页：6 个展会卡片，点进去看该展会下我填的展机，再新增。</td></tr>
+          <tr data-page-node-id="dKFHziqFvpJhR2gU8VCwZb"><td class="w-num" data-page-node-id="BT41H0Xzkho7uu9a02RVMI">11</td><td data-page-node-id="tEZMvgROtMWO8CzxS3NJ9l">导航</td><td data-page-node-id="SUZmxj1o8HCybtNpLgFVEG">底部 Tab（微信式 4 图标），横屏时自动转顶部横排。</td></tr>
+          <tr data-page-node-id="4GjtK0wT5BqpqpowtdMrs0"><td class="w-num" data-page-node-id="XPnRvjTclHtea7vhojKv0y">12</td><td data-page-node-id="jYBjJmmBgIlBovrlVpG20Q">Tab 结构</td><td data-page-node-id="bWP7BB6Bvn20IwcVga0FMD">展会总览 / 新增填报 / 我的记录 / 我的。</td></tr>
+          <tr data-page-node-id="Aipd0ClTesDDR8PeFNK74Y"><td class="w-num" data-page-node-id="M6FWp9bcxfwMqvcoBeCBKm">13</td><td data-page-node-id="WljwC4PRSPA9CLesxTr0L0">「我的」</td><td data-page-node-id="ThzqGmSwycevHoM2w5SG3f">账号信息 + 我的协议客户对照 + 主题切换 + 退出登录。</td></tr>
+          <tr data-page-node-id="ZOD4aeucuYxpuw946gVzPG"><td class="w-num" data-page-node-id="wFK02voDs19kqCRgz1bPtw">14</td><td data-page-node-id="AcCW8rajHbMpNIDEiE1vGb">权限</td><td data-page-node-id="JtQcaNqkNRTzXy9pGkjg3q">只看自己负责的客户数据（与 BFM 多账号隔离同口径）。</td></tr>
+          <tr data-page-node-id="CiBJJK9VEXLALXLdahjKBL"><td class="w-num" data-page-node-id="mByoOf59EPqICPl88NsEyj">15</td><td data-page-node-id="GaBx5ygK9nAAlAbE5kXGnL">点记录</td><td data-page-node-id="ybmTYzvI3AHUC7N4HJh03b">直接进编辑态（4 组折叠表单回填）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04 管理员端 -->
+  <section class="block" data-page-node-id="KL6ZRXrHuBeSWQduiIpq7V">
+    <div class="sec-head" data-page-node-id="PgJ9rk4FOg1NAYjhEeHyT5">
+      <div class="sec-num" data-page-node-id="ZdDDew6gordtIXc25EDl9V">04</div>
+      <div data-page-node-id="eT8vfDr0ThXpmoYJBb9Ub4">
+        <h2 class="sec-title" data-page-node-id="bcvRkfPHjHMFTzFMbPXzur">管理员端（电脑横屏）</h2>
+        <p class="sec-desc" data-page-node-id="TGNi9Wp2GZ8CCwk7xt6mYE">看板宽表格，指挥舱定位</p>
+      </div>
+    </div>
+    <div class="card" data-page-node-id="uM3sL7zBUgoZwPdzLq7GHU">
+      <table data-page-node-id="Av4akk29arDuviwxOIjzyg">
+        <thead data-page-node-id="MCPEpRlyfD2SsotKjdaqcT"><tr data-page-node-id="lfCm5HMyZF24GFYhBnIOsX"><th style="width:44px" data-page-node-id="75FyuFxg2rlQSkTSjovHxu">#</th><th style="width:180px" data-page-node-id="VBN7svEKieoQbHFO1m2Z1H">决策项</th><th data-page-node-id="YavfzR1ZuFuj3p98j0tqQG">结论</th></tr></thead>
+        <tbody data-page-node-id="ke43t3NWR2w1Y6sFJY9j9k">
+          <tr data-page-node-id="52ZGVONgycmsrgKdxY3Aui"><td class="w-num" data-page-node-id="E2225CXFXWPpc4CC7DDleY">16</td><td data-page-node-id="XjOp0LJxNRWiALHovQOXoP">首屏</td><td data-page-node-id="Kz0voXbIwQ0ESSDek1glIG">仪表盘 + 图表 + 按展会分块明细（A+C 结合）。</td></tr>
+          <tr data-page-node-id="XAijTXmmhFxXM3xL0CwKqx"><td class="w-num" data-page-node-id="j9HEquf5AFtow8vcVwiTa4">17</td><td data-page-node-id="HQNU8B637KiTlo09XP6CUq">首屏构成</td><td data-page-node-id="tqYg8BO16tC5IM4BfU2ORZ">顶部筛选栏 → 数字卡区（展会数/覆盖客户/展机总数/已确认/待确认）→ 图表区（参展状态环形 + 各展会展机数柱状 + 配套占比）→ 按展会分块明细。</td></tr>
+          <tr data-page-node-id="iC228HbE0rk2gL58tCTWUU"><td class="w-num" data-page-node-id="y9HMd5dfBhahPVmUsLlH3e">18</td><td data-page-node-id="RRLClGEdCPqSnxGX8tumT9">导航</td><td data-page-node-id="7YM3FRHkgrIvcIraWrhxPP">左侧常驻侧边栏。</td></tr>
+          <tr data-page-node-id="Z72K53U9bXuG6gkSFUGzlq"><td class="w-num" data-page-node-id="cxWCGuGVonCqSgeN5wnSS7">19</td><td data-page-node-id="UDIs18mKWiMGOABJcKK3HK">菜单</td><td data-page-node-id="tken7o9pAIy7GsMlsJqGZP">看板总览 / 展会管理 / 客户管理 / 账号管理。（数据导入已取消——4 份源数据由部署脚本直接灌库）</td></tr>
+          <tr data-page-node-id="GXciuydyM3MHQiw24DRNru"><td class="w-num" data-page-node-id="TKydBTsoHV9Qb9Z6WfwtLS">20</td><td data-page-node-id="oAc5mBkzM1e3fQeDSHuyMl">客户管理</td><td data-page-node-id="PZnk2h5itAcfIJGXXDvgHd">含两个子视图：客户主数据（表格）+ 协议客户（占比进度条列表）。</td></tr>
+          <tr data-page-node-id="2AC1kemf4F8ZYcYB9BBz08"><td class="w-num" data-page-node-id="DgkBeJYQNCqSdtjiMqFjL5">21</td><td data-page-node-id="PYg6OXVKHR8CSVFFZT2QSL">主数据页</td><td data-page-node-id="mGuxICCQfsHb2NHlg3h5Bc">只读查询为主 + 支持完整增删改；账号管理完整增删改。</td></tr>
+          <tr data-page-node-id="1nHK16OAdGljhG6LaLRdJx"><td class="w-num" data-page-node-id="rGHwVrLkSKzp6n4BfADLO4">22</td><td data-page-node-id="MZYKl9Ask7E6O6ue3x2yhD">点记录</td><td data-page-node-id="tzsBzLZYxUgF83GUEE2lNQ">只读详情（24 字段 + 介入时间轴 + 右上角编辑按钮）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 05 表单与数据规则 -->
+  <section class="block" data-page-node-id="iqi9Xb6J4Z8WwmzneOrSjs">
+    <div class="sec-head" data-page-node-id="ZaOi9MBDSEbitGElMItKso">
+      <div class="sec-num" data-page-node-id="5EJnoBtjHr0lCFVkN8Dv9m">05</div>
+      <div data-page-node-id="Dhad6IMUeq0U41RVfsNQwH">
+        <h2 class="sec-title" data-page-node-id="fzvl8x57f8j9rMZQQwSSdF">表单与数据规则</h2>
+        <p class="sec-desc" data-page-node-id="MuJI0bDXuRQqImwCNeB1sf">24 字段填报、覆盖写入、看板列与达标算法</p>
+      </div>
+    </div>
+    <div class="card" data-page-node-id="tfNk8DloTEiVCkXo5gxfY7">
+      <table data-page-node-id="o0QLKD2BeQf9ZJkCE4sUZ5">
+        <thead data-page-node-id="xoLKwSYYosXFsq1DrTmtvj"><tr data-page-node-id="kTr6FZRnl6v3eBew2gQJcj"><th style="width:44px" data-page-node-id="s6DCGMy3OJLvDbuSBbcH27">#</th><th style="width:180px" data-page-node-id="HtOQINOU9FVVa9wd3JRNNP">决策项</th><th data-page-node-id="96P6live5IAJwySYrua8tF">结论</th></tr></thead>
+        <tbody data-page-node-id="yTkXqvSK3nmT6EYL27F15G">
+          <tr data-page-node-id="7zYGDMfEoIyhFRiATZh4Xc"><td class="w-num" data-page-node-id="0D5evGawcE61jiULGAzbR4">23</td><td data-page-node-id="kAVOlxzEiB2hDclsGnHspr">表单分组</td><td data-page-node-id="tRFRTnqvrNRBrVNKDYR4KN">4 组折叠，点开哪组填哪组：<div class="field-map" data-page-node-id="MfHDOEp2QJTnvvnWgw5vsm">① 展会信息：<b data-page-node-id="BAt9iXFMbMHVnGpqp5dAK7">A展会 · B MTB客户 · C展商 · R面积</b></div><div class="field-map" data-page-node-id="qumGwc1WLwveC41ZwhNwNf">② 机型&amp;系统信息：<b data-page-node-id="7ywIKrhqcSMhycwlGN8TEu">D机型 · G数量 · N种类 · O分组 · P细分 · E NC厂家 · U NC产品 · S系统倾向 · F是否确认 · M参展状态 · T待定原因</b></div><div class="field-map" data-page-node-id="BI9Tj8qD4ecVqDcrLpBc68">③ 配套信息：<b data-page-node-id="S5zpD6h8X9xLtHWjCQmpOX">H五轴 · I大屏 · J引导15寸 · Q桁架上下料 · 机器人品牌</b></div><div class="field-map" data-page-node-id="O91NBErpbqIvEpUDLA28n1">④ 推进信息：<b data-page-node-id="bYZNLppvYEF8yk4AR9q99I">L进展 · K它社原因 · V占有率对策 · W推进结果</b></div></td></tr>
+          <tr data-page-node-id="UqW8thBMB6JFCiN0kO0zAY"><td class="w-num" data-page-node-id="cyyYk8inTbgahoC6JcEuif">24</td><td data-page-node-id="7BE1G2bkzexU40W825LmQs">必填字段</td><td data-page-node-id="LVwEXdTqdr0ofcdy4Ypnhq">7 项：<b data-page-node-id="0AE21KpnnP4yeN7RMw7fcS">A展会 · B客户 · D机型 · N种类 · E NC厂家 · U NC产品 · G数量</b>；M 参展状态默认「待定」。</td></tr>
+          <tr data-page-node-id="y56dzFvRP80B0qKy7cIBAW"><td class="w-num" data-page-node-id="LHKP6bLKOENIGaHuuEeszG">25</td><td data-page-node-id="fMughewwDSBiMxvHlr9SqM">客户选择</td><td data-page-node-id="JK2ySXMH0YH4yolEXQTW6o">可搜索下拉（拼音/汉字都能搜）+ 常客置顶快捷区。</td></tr>
+          <tr data-page-node-id="svefEWgpTW9lBtkl2yjZVG"><td class="w-num" data-page-node-id="zpdttnFjSjdwdECfkfGXER">26</td><td data-page-node-id="CZKWRFeGS6gyjbd6ogFlCw">级联</td><td data-page-node-id="d2f9QTyn5wKRRRlEXsT7lX">逐级解锁：N机床种类 → O机型分组 → P细分市场；E NC厂家 → U NC产品。选完上一级下一级才亮起，候选被过滤。</td></tr>
+          <tr data-page-node-id="7pHvyHpTwoRqprvLcwvqfq"><td class="w-num" data-page-node-id="Tvk8DZM0v64XodRpsRVUd4">27</td><td data-page-node-id="RjhCOpIcaFHK9KQ2Cx6xoN">保存</td><td data-page-node-id="yAxWGOR54jxdhWQGNuTDiq">整单一次保存；折叠组标题带红点提示缺项；保存时自动展开到第一个缺的字段并标红。</td></tr>
+          <tr data-page-node-id="4ipPyYMiXuBX61ScCYEOg5"><td class="w-num" data-page-node-id="Erc7vdOcdDFWWtx75Qhx8N">28</td><td data-page-node-id="Pe2wqswjGHW0Cw28kOfiEe">覆盖写入</td><td data-page-node-id="WV8N7JAOfGq8TDmeSZpfGx">唯一键冲突时，提交前弹确认框：「该展会下【客户】的【机型】已存在，是否覆盖更新？」，确认才写。</td></tr>
+          <tr data-page-node-id="bQ7WpAZeoNTB7EUH0gLaLz"><td class="w-num" data-page-node-id="pNAvz9X3TSP5nWyclUDKNK">29</td><td data-page-node-id="rJ9WFrdhJl3LpDCoYxMxKR">是/否控件</td><td data-page-node-id="xRMGhNLsOea8B8Jn55pEcu">统一用下拉框（是/否两个选项），全表单控件风格一致。</td></tr>
+          <tr data-page-node-id="QxgqMSsNiUCVeCiEe6edfJ"><td class="w-num" data-page-node-id="7dbaZOLojY1smYxDig79PE">30</td><td data-page-node-id="9vRlIOjf3yk0ICanVOclQT">备注控件</td><td data-page-node-id="ZM8BRKXGHGHTZtK6LJAsCz">单行输入框，输入超长自动增高，可展开成多行大框。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" data-page-node-id="9l7ZoVVU2vKuzKDLe8QHV2">
+      <table data-page-node-id="GaHmulUVzI5kV38wd6xQ82">
+        <thead data-page-node-id="U0iFivm1F4eisH1L9KnDZM"><tr data-page-node-id="NJ0oM9O3uxrRYAhnMDhEEZ"><th style="width:44px" data-page-node-id="ONXLeCF7INXvDLyeACCBlk">#</th><th style="width:180px" data-page-node-id="FATEK4QVelCAafOjwbToyi">决策项</th><th data-page-node-id="OSg23tjvlmCWdHNXeF6U5i">结论</th></tr></thead>
+        <tbody data-page-node-id="Ht10cbUC3yCZRidgkXy8R3">
+          <tr data-page-node-id="P1pJnkgAB2itoaomhZsbYM"><td class="w-num" data-page-node-id="DXb3UiYC5KQp1jnuaAwOzj">31</td><td data-page-node-id="LOUtdkjyedbp36AO5XvRDf">明细表列</td><td data-page-node-id="w1AFei8dpp8TnVZBPxBd4j">屏上 12 列核心：展会 · MTB客户 · 机型 · 种类 · NC厂家 · NC产品 · 参展状态 · 是否确认 · 数量 · 进展 · 销售担当 · 占有率达标情况。导出 Excel 为 24 字段全量。</td></tr>
+          <tr data-page-node-id="kTZERnZR4WyHlGpQB3xSZN"><td class="w-num" data-page-node-id="yems36mBpeGGemmYLpZ8pO">32</td><td data-page-node-id="6Uez4tc09UIisB3UnKmT0C">达标算法</td><td data-page-node-id="KUrYRKjc7jJeHB40G7ToR8">「FANUC 展机数 ÷ 该客户此展会总展机数 ≥ 协议占有率要求」即达标；第 12 列显示「协议 X% · 实况 Y% · 达标/未达标」；不在协议名单的客户显示「—」。</td></tr>
+          <tr data-page-node-id="5HcBYVPMYx0ce7ET1Tq7Pl"><td class="w-num" data-page-node-id="BmmmDjqF7g7l8FS9OkQVHE">33</td><td data-page-node-id="XNrVGUCwq91EKe1yqqTpL8">介入时间轴</td><td data-page-node-id="n3oGlSROjE2s1yJewn5yLL">两端都能记，一句话 + 自动记人 + 自动记时间，按时间倒序滚成一条时间线。</td></tr>
+          <tr data-page-node-id="BJxOq10Zt1FZiWV3wVyVPj"><td class="w-num" data-page-node-id="eEGlJDcPOXsiXf7fXjDbzR">34</td><td data-page-node-id="gej3uNxW3CUfq2yRpTj23H">登录</td><td data-page-node-id="Ab1tNOSauoodhgzVezV2CF">超管：账号 + 密码登录；销售担当：选账号免密直接登录。角色绑定在账号里，自动路由。</td></tr>
+          <tr data-page-node-id="JVU0NwWX7ZlxU0whDlnKcE"><td class="w-num" data-page-node-id="YbipjdpdHcxpLPgAItT18G">35</td><td data-page-node-id="ndZfwWIm6tzek9gNxrOTep">数据导入</td><td data-page-node-id="BMhV5FXXi5DLnyMV0IVRG3">4 份源数据（NC对应关系 / 客户名单 / 机床类别 / 展会日历）已全部提供，部署时由导入脚本直接灌库，不做上传 UI。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="note" data-page-node-id="CE32J9QB2xLUr7gN8AudWb">
+    <b data-page-node-id="Xtc6vfow9zSCY5a2Yj0Fuf">给阶段 3 的一句话：</b>本文档是后端开发与前端实现的唯一设计依据。核心落点 —— 双角色（超管密码 / 担当免密）+ 客户归属隔离 + 唯一键覆盖式写入（含覆盖确认弹框）+ 三级级联逐级解锁 + 4 组折叠表单 + 管理员仪表盘（按展会分块 + 占有率达标色标）。
+  </div>
+
+  <footer data-page-node-id="f0wENfwgaNhsj0k7yYvDK2">展机调研平台 · UI 设计方向 v1.0 · 2026-09-03 · FANUC 华南一区</footer>
+</div>
+
+<script>
+  function setTheme(t){
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    document.querySelectorAll('.theme-btn').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-t') === t);
+    });
+  }
+  // 默认浅色（本页为设计文档，中性展示）
+  setTheme('light');
+</script>
+</body>
+</html>

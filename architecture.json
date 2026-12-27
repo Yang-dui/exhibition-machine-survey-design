@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "展机调研平台 · 系统架构",
+    "subtitle": "Flask + SQLite + CloudStudio · 双角色多用户收集 / 汇总 / 分析 / 输出",
+    "visual_preset": "fanuc",
+    "quality_profile": "showcase",
+    "views": [
+      { "id": "collect", "label": "数据收集", "focus": ["salesperson", "admin-ui", "flask", "sqlite"] },
+      { "id": "auth", "label": "登录鉴权", "focus": ["auth", "flask", "salesperson", "admin-ui"] },
+      { "id": "deploy", "label": "上云与提醒", "focus": ["cloudstudio", "cron", "flask"] }
+    ]
+  },
+  "components": [
+    { "id": "salesperson", "type": "frontend", "label": "销售担当端", "sublabel": "填表 · 状态条", "pos": [40, 130], "size": [150, 64] },
+    { "id": "admin-ui", "type": "frontend", "label": "主管理员端", "sublabel": "汇总 · 看板 · 导出", "pos": [40, 330], "size": [150, 64] },
+    { "id": "auth", "type": "security", "label": "登录鉴权", "sublabel": "双角色 is_admin", "pos": [300, 110], "size": [160, 64] },
+    { "id": "flask", "type": "backend", "label": "Flask 应用", "sublabel": "路由 + upsert 更新", "pos": [300, 250], "size": [160, 72], "tag": "复用 BFM" },
+    { "id": "sqlite", "type": "database", "label": "SQLite", "sublabel": "WAL · 4 张表", "pos": [560, 250], "size": [150, 72] },
+    { "id": "cloudstudio", "type": "cloud", "label": "CloudStudio", "sublabel": "上云部署", "pos": [560, 110], "size": [150, 64] },
+    { "id": "cron", "type": "external", "label": "cron 定时任务", "sublabel": "每月提醒 3-6 个月", "pos": [300, 420], "size": [160, 60] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "展机调研平台", "wraps": ["salesperson", "admin-ui", "auth", "flask", "sqlite"] }
+  ],
+  "connections": [
+    { "id": "submit", "from": "salesperson", "to": "flask", "label": "提交表单", "variant": "emphasis" },
+    { "id": "query", "from": "admin-ui", "to": "flask", "label": "查询汇总" },
+    { "id": "login", "from": "flask", "to": "auth", "label": "校验", "variant": "security", "fromSide": "top", "toSide": "bottom", "labelDy": -24 },
+    { "id": "db-io", "from": "flask", "to": "sqlite", "label": "读写" },
+    { "id": "deploy", "from": "cloudstudio", "to": "flask", "label": "部署", "variant": "dashed", "fromSide": "bottom", "toSide": "top" },
+    { "id": "remind", "from": "cron", "to": "flask", "label": "定时提醒", "variant": "dashed", "fromSide": "top", "toSide": "bottom", "labelDy": -18 }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "数据工作流",
+      "items": [
+        "担当填表（12 字段，下拉为主）",
+        "Flask upsert 覆盖式更新",
+        "SQLite 实时共享一份数据",
+        "主管理员汇总 + 四看板 + Excel 导出"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "关键设计",
+      "items": [
+        "唯一键 = 展会 + 客户 + 机型 + NC",
+        "台数字段默认 1，同款多台改台数",
+        "WAL + busy_timeout 扛 20 人并发",
+        "复用 BFM 双角色登录鉴权"
+      ]
+    }
+  ]
+}

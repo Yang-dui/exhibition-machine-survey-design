@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="gqDFNyxueA4MeWG8vnFLyq">
+<head data-page-node-id="ybYWHLGVRtf89svLuBRQE9">
+<meta charset="UTF-8" data-page-node-id="MiSDDGm447zJukto9DlOV5"><meta name="author" content="Yangdui">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="aotG2ADTGcDEqhDOy833Yd">
+<title>展机调研平台 · 业务工作流</title>
+<style>
+:root{--bg:#0d0d0f;--panel:#17171b;--panel-border:#2e2e35;--text:#f4f4f5;--muted:#f4f4f5;--yellow:#FFCC00;--yellow-dim:#8a7a2e;--edge:#f2f2f4;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;padding:0;overflow:hidden;}
+.head-top{display:flex;align-items:flex-end;justify-content:space-between;width:1350px;margin:0 auto;}
+.title{font-size:22px;font-weight:600;letter-spacing:.5px;}
+.slogan{font-size:15px;font-weight:600;color:var(--yellow);margin-top:8px;letter-spacing:.5px;}
+.slogan span{color:var(--muted);font-weight:400;font-size:13px;margin-left:10px;}
+.ctrl button{background:transparent;border:1px solid var(--yellow-dim);color:var(--yellow);padding:7px 18px;border-radius:8px;font-size:13px;cursor:pointer;margin-left:8px;}
+.ctrl button:hover{border-color:var(--yellow);background:rgba(255,204,0,.08);}
+.casebar-head{font-size:11px;color:var(--muted);margin:14px auto 6px;width:1350px;letter-spacing:.5px;}
+.casebar{display:flex;width:1350px;margin:0 auto;background:var(--panel);border:1px solid var(--panel-border);border-radius:12px;overflow:hidden;}
+.case-item{flex:1;padding:10px 16px;border-left:1px solid var(--panel-border);}
+.case-item:first-child{border-left:none;}
+.case-name{font-size:13px;font-weight:600;color:var(--text);}
+.case-tag{font-size:10px;font-weight:600;color:var(--yellow);border:1px solid var(--yellow-dim);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px;}
+.case-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-top:4px;}
+.canvas{position:relative;width:1350px;height:800px;margin:22px auto 0;}
+svg.flow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+.lane{position:absolute;border-radius:12px;border:2px solid #8a8a96;background:rgba(22,22,26,.42);}
+.lane-label{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+.lane-name{writing-mode:vertical-rl;font-size:13px;font-weight:600;color:var(--yellow);letter-spacing:3px;}
+.lane-tag{writing-mode:vertical-rl;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:1px;}
+.phase{position:absolute;top:0;font-size:13px;font-weight:600;color:var(--yellow);z-index:2;}
+.phase-line{position:absolute;top:24px;height:2px;border-radius:1px;}
+.node{position:absolute;z-index:3;background:var(--panel);border:1px solid var(--panel-border);border-radius:10px;padding:12px 14px;overflow:hidden;transition:border-color .35s,box-shadow .35s,background .35s;}
+.node h4{font-size:14px;font-weight:600;margin-bottom:8px;line-height:1.3;color:var(--yellow);}
+.node ul{list-style:none;}
+.node li{font-size:12px;color:var(--muted);line-height:1.8;padding-left:13px;position:relative;}
+.node li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--yellow-dim);}
+.node.admin{border-top:3px solid #FFCC00;}
+.node.system{border-top:3px solid #8a8a93;}
+.node.sales{border-top:3px solid #d4a800;}
+.node .badge{display:inline-block;font-size:10px;font-weight:600;color:#0d0d0f;background:var(--yellow);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:1px;}
+.node .badge.opt{background:var(--yellow-dim);color:#0d0d0f;}
+.node .sub{font-size:11px;color:var(--muted);font-weight:400;}
+.node.active{border-color:var(--yellow);box-shadow:0 0 14px rgba(255,204,0,.35);background:#1d1d12;}
+.node.active li::before{background:var(--yellow);}
+.ftip{font-size:11px;color:var(--muted);border-top:1px dashed var(--panel-border);padding-top:5px;margin-top:3px;}
+.fline{margin-bottom:4px;font-size:11px;line-height:1.55;}
+.fg{color:var(--yellow);font-weight:600;font-size:10px;margin-right:6px;}
+.fv{color:var(--muted);}
+.databar{position:absolute;border-radius:12px;border:1px solid var(--yellow-dim);background:rgba(255,204,0,.05);}
+.databar-label{position:absolute;font-size:13px;font-weight:600;color:var(--yellow);z-index:2;}
+.databar-note{font-size:11px;color:var(--muted);font-weight:400;}
+.data-item{position:absolute;background:var(--panel);border:1px solid var(--panel-border);border-radius:8px;padding:9px 14px;}
+.data-item h5{font-size:13px;font-weight:600;color:var(--yellow);margin-bottom:5px;}
+.data-item h5 .badge{display:inline-block;font-size:10px;font-weight:600;color:#0d0d0f;background:var(--yellow);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:1px;}
+.data-item p{font-size:12px;color:var(--muted);line-height:1.7;}
+path.edge{stroke:var(--edge);stroke-width:1.8;transition:stroke .3s;}
+path.edge.lit{stroke:var(--yellow);stroke-width:2.2;}
+#zoombar{position:fixed;bottom:16px;right:16px;z-index:50;display:flex;align-items:center;gap:6px;background:rgba(23,23,27,.82);border:1px solid #2e2e35;border-radius:10px;padding:7px 11px;backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.45);}
+#zoombar button{background:transparent;border:1px solid #8a7a2e;color:#FFCC00;height:30px;border-radius:7px;font-size:16px;line-height:1;cursor:pointer;transition:border-color .2s,background .2s;}
+#zoombar button:hover{border-color:#FFCC00;background:rgba(255,204,0,.1);}
+#zoombar #zoomOut,#zoombar #zoomIn{width:32px;}
+#zoombar #zoomFit,#zoombar #zoomReset{width:auto;padding:0 11px;font-size:12px;}
+#zoombar #zoomVal{color:#f4f4f5;font-size:13px;min-width:48px;text-align:center;font-variant-numeric:tabular-nums;}
+#zoombar .hint{color:#9a9aa3;font-size:11px;margin-left:6px;white-space:nowrap;}
+#viewport{position:fixed;inset:0;overflow:hidden;background:var(--bg);cursor:grab;}
+#viewport.grabbing{cursor:grabbing;}
+#stage{transform-origin:0 0;will-change:transform;padding:28px 32px 44px;user-select:none;}
+</style>
+</head>
+<body data-page-node-id="oHxPocwmVjuRTWSMV31GZI">
+<div id="zoombar">
+  <button id="zoomOut" title="缩小">−</button>
+  <span id="zoomVal">100%</span>
+  <button id="zoomIn" title="放大">+</button>
+  <button id="zoomFit" title="适配窗口">适配</button>
+  <button id="zoomReset" title="重置为 100%">重置</button>
+  <span class="hint">滚轮缩放 · 拖拽平移</span>
+</div>
+<div id="viewport" data-viewport>
+<div id="stage" data-stage>
+<div class="head-top" data-page-node-id="j0bBYzWTPSGa0WHeTnINBt">
+  <div data-page-node-id="pVVvUFPQQChxKWtGPxNvKn">
+    <div class="title" data-page-node-id="fABQC3QAHUDRYwImyRVmqO">展机调研平台 · 业务工作流</div>
+    <div class="slogan" data-page-node-id="b3tqDS7DxGfPw50MtpftrH">展会那 3 天是交付，真正的战役从展前那 3 个月就开始打响 <span data-page-node-id="f1BdDdXKkGeJhCtsCv0dRV">pre-show account planning · 展前情报准备</span></div>
+  </div>
+  <div class="ctrl" data-page-node-id="kAEhJAz39nXh4KEJiKaB3J"><button onclick="resetAll()" data-page-node-id="dKZoDr6UUjPWIKDOX63s77">重置</button><button onclick="play()" data-page-node-id="sDAJlJS9uSVPRinDrRhvsz">播放流程动效</button></div>
+</div>
+<div class="casebar-head" data-page-node-id="sxCXoPxT8PUIuSddBYbWvD">案例参考 · design-in / EVI / spec-in 三法融合</div>
+<div class="casebar" data-page-node-id="UbAilWw4MnKMsm4lA84yF8">
+  <div class="case-item" data-page-node-id="SxLEbT0BkDOEPtnca4LDGt">
+    <span class="case-name" data-page-node-id="WGjtUNGIrePS4kkuQrDYi9">Intel Inside</span><span class="case-tag" data-page-node-id="GjCGsLOGyIjs5y6lfyyxOa">成分品牌化</span>
+    <div class="case-desc" data-page-node-id="nculcwjs2N0iKVs2bMtWf3">联合宣传、贴标露出，让隐藏系统变成买点</div>
+  </div>
+  <div class="case-item" data-page-node-id="pDGRYDuHvS6nKplg2Qm7I5">
+    <span class="case-name" data-page-node-id="GgtdEGuV2Hz498OX4jSR4z">本钢 EVI</span><span class="case-tag" data-page-node-id="cu2iXQNhUi7d6o2HRkWWrG">供应商先期介入</span>
+    <div class="case-desc" data-page-node-id="r06QiTBe85GhokgHRGjH2R">技术前置介入研发，帮客户选型降本锁定设计</div>
+  </div>
+  <div class="case-item" data-page-node-id="s5ltBUTH9cov9wuTBJGGlk">
+    <span class="case-name" data-page-node-id="l5GXwppDTBcRW4CGIkX5Si">DeanHouston spec-in</span><span class="case-tag" data-page-node-id="mxVoGOOoAQnWo9qBhFfhed">写进规格书</span>
+    <div class="case-desc" data-page-node-id="6WDGaMlTapRDrBo7DActGJ">选型阶段被写进规格，从可选变默认</div>
+  </div>
+</div>
+
+<div class="canvas" data-page-node-id="so0zEOMzQA7PhJvQmnRnP9">
+  <svg class="flow" viewBox="0 0 1350 800" fill="none" data-page-node-id="7UPlYYDIFwUEbBreD8zfD6">
+    <defs data-page-node-id="eysWGs3v2iTiKDaKAEyoAu"><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" data-page-node-id="nuHbVrJWVh6lXqAol9ZTjx"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="Ke3ql4GTZ3NQYQUsyAUkaT"/></marker></defs>
+    <path class="edge" data-step="1" d="M235 222 L235 248 L385 248 L385 280" marker-end="url(#arr)" data-page-node-id="DzemeMVwgXGmpEhryYAaw5"/>
+    <path class="edge" data-step="2" d="M465 222 L465 248 L385 248 L385 280" stroke-dasharray="5 4" marker-end="url(#arr)" data-page-node-id="9BnSEXPvGmJ0c9x6SeDYFb"/>
+    <path class="edge" data-step="3" d="M385 418 L385 440 L342 440 L342 474" marker-end="url(#arr)" data-page-node-id="tkpTpvVoHx0IPZ7S5kQee4"/>
+    <path class="edge" data-step="4" d="M342 682 L342 648" stroke-dasharray="5 4" marker-end="url(#arr)" data-page-node-id="Cr94stuAKyhqmCi2gz4P7V"/>
+    <path class="edge" data-step="5" d="M507 561 L561 561" marker-end="url(#arr)" data-page-node-id="Ey7a0O37vadTihxL0EvV6w"/>
+    <path class="edge" data-step="6" d="M885 561 L939 561" marker-end="url(#arr)" data-page-node-id="xcnKD2O7UqRQtJECnX6Pr5"/>
+    <path class="edge" data-step="7" d="M1098 468 L1098 440 L1055 440 L1055 412" marker-end="url(#arr)" data-page-node-id="DOiVGF0AFb4GYxbQ9qRZg4"/>
+    <path class="edge" data-step="8" d="M1055 274 L1055 248 L1005 248 L1005 216" marker-end="url(#arr)" data-page-node-id="7UTGnjBOlhbe3mu68qYfjv"/>
+    <path class="edge" data-step="9" d="M1100 140 L1116 140" marker-end="url(#arr)" data-page-node-id="4HIoNjhQ1IZd0dpoyPq0De"/>
+
+  </svg>
+
+  <div class="phase" style="left:120px;width:410px;" data-page-node-id="eVBVOahDHuiptDi5oHn3k1">① 立项期（提前半年）</div>
+  <div class="phase-line" style="left:120px;width:410px;background:var(--yellow);" data-page-node-id="Ov49zXHGb8LWunWHmt9nUk"></div>
+  <div class="phase" style="left:530px;width:410px;" data-page-node-id="7rdZqQstDTMH3g3oS3hG6P">② 调研期（展前 3-6 月）</div>
+  <div class="phase-line" style="left:530px;width:410px;background:var(--yellow-dim);" data-page-node-id="m266yLE5XIbrYRE2lagDNb"></div>
+  <div class="phase" style="left:940px;width:410px;" data-page-node-id="ln4yAFUByKiAdFpwATevdm">③ 阶段性汇总（月度）</div>
+  <div class="phase-line" style="left:940px;width:410px;background:var(--yellow-dim);" data-page-node-id="9cgVcdu1Ru91uct39ICaPH"></div>
+
+  <div class="lane" style="left:120px;top:40px;width:1230px;height:200px;" data-page-node-id="E6MCxsGC4QPxCTBZpVfZ6E"></div>
+  <div class="lane-label" style="left:0;top:40px;width:120px;height:200px;" data-page-node-id="78xC26aDe3AG8rvRzkx7nR"><span class="lane-name" data-page-node-id="ET4QGsapw8AFBYmr8akNok">主管理员</span><span class="lane-tag" data-page-node-id="YCu9y6Vl8Mwpr1OvUcaHs5">中后台</span></div>
+
+  <div class="node admin" data-step="1" style="left:135px;top:58px;width:200px;height:164px;" data-page-node-id="AaWhXv1gAxotdGx6oIrVNb">
+    <h4 data-page-node-id="ESjv1R1ZHdfCubCNq8EDKT">① 收集展会 <span class="sub" data-page-node-id="2V8gAen3mnG491m8y2GYba">锁展会清单</span></h4>
+    <ul data-page-node-id="NyVF4cK7aodKG3tFejzmFg"><li data-page-node-id="Khf495lYCRsPxav4aQmWl6">全年 10+ 展会，年初锁定</li><li data-page-node-id="RRCGcHBP3BBl1RiDq7Trtq">四大国际展 + 华南重点展</li><li data-page-node-id="fV8jsZdXLaf9cl3PV7SGWr">记录展期、地点、主办方</li></ul>
+  </div>
+  <div class="node admin" data-step="2" style="left:360px;top:58px;width:210px;height:164px;" data-page-node-id="utwGnB7ZRqusCcqHlmL7mT">
+    <h4 data-page-node-id="QQy1CIy7BOfbqNLAYvOwjw">② 上传展商名录 <span class="badge opt" data-page-node-id="KtCbTfQghDDwB8HyBKGsvc">附加项</span></h4>
+    <ul data-page-node-id="liV5L2uwj0wrvf7HCzRChw"><li data-page-node-id="LfJPgOYt7neSHmBuIsRaF3">仅四大国际展 + 华南重点</li><li data-page-node-id="j8lBsA7mP7gz09LD1vKBK3">线下 AI 识别 MTB/展位/面积</li><li data-page-node-id="aBy7dv1Lg9Pd4izzAowgkG">结构化名单导入平台</li></ul>
+  </div>
+  <div class="node admin" data-step="8" style="left:910px;top:58px;width:190px;height:164px;" data-page-node-id="XkATl76K8aWG87HOhewN50">
+    <h4 data-page-node-id="2IW8799GFhSDkhLc7TbGIA">③ 汇总校验</h4>
+    <ul data-page-node-id="bErOuoUYA0FElZM2AZMJAk"><li data-page-node-id="cwZhZMeFipovCYOi8OPin8">实时汇总所有担当数据</li><li data-page-node-id="l3WGEvmZgRpe8BjQiVMSJI">规则校验数据完整性</li><li data-page-node-id="DNSXpaOVQeeXk3aK0WrSTo">一键导出 Excel 原始数据</li></ul>
+  </div>
+  <div class="node admin" data-step="9" style="left:1110px;top:58px;width:200px;height:164px;" data-page-node-id="HNI1X6wbf04ADxqZhGHsdW">
+    <h4 data-page-node-id="LLU40fazNT3qDnWzaDIu3Q">④ 看板导出 <span class="sub" data-page-node-id="K1HXJ1emf6TPQPYXUSEJdi">协议对照</span></h4>
+    <ul data-page-node-id="V7xKFWtZOFQ6VjdydRuzxp"><li data-page-node-id="H7U08u4ok6Kjq8j2DbIbSi">占有率 / NC 排名 / 进度 / 趋势</li><li data-page-node-id="cqYhHLXbydu7oboWE4HE6n">B 看板：协议客户 vs 协议要求</li><li data-page-node-id="LQq7fzrZ5gOQyQ32ATV53O">流失 + 机会客户识别</li></ul>
+  </div>
+
+  <div class="lane" style="left:120px;top:256px;width:1230px;height:180px;" data-page-node-id="0Eir7SCNd4rwRkejvBcDAq"></div>
+  <div class="lane-label" style="left:0;top:256px;width:120px;height:180px;" data-page-node-id="TpjUrirB8RujHxEWf3yHGn"><span class="lane-name" data-page-node-id="rWRFm8KGYXQLEPoQIaxRai">系统</span><span class="lane-tag" data-page-node-id="MD21qTecREkk76OnCLVC3D">云端</span></div>
+
+  <div class="node system" data-step="3" style="left:290px;top:274px;width:190px;height:144px;" data-page-node-id="lCmkAs43a1cGwkJkcGuAE3">
+    <h4 data-page-node-id="nol7lHiIb8zraJP0EpUitV">定时提醒</h4>
+    <ul data-page-node-id="k1OQi7TOHpo0TNqkO9gIya"><li data-page-node-id="MGCy3GB494jWSjMQA2r9E9">每月 1 号 cron 自动触发</li><li data-page-node-id="GewGFe8B0oFDbnKW4AvPcT">扫描未来 3-6 个月展会</li><li data-page-node-id="xGAaXkSwMFEEjieSbBP2MO">红黄灯状态条自动变色</li></ul>
+  </div>
+  <div class="node system" data-step="7" style="left:960px;top:274px;width:190px;height:144px;" data-page-node-id="oWjaSCE8J4RzT65TjEnlEH">
+    <h4 data-page-node-id="HZRmCZxmckFoSBZSt2deCl">覆盖式写入</h4>
+    <ul data-page-node-id="WxFu4d5QeN9QTjeddWI5Tv"><li data-page-node-id="NS2JxFiUzJz6StYW4MEPpC">唯一键 = 展会+客户+机型+NC</li><li data-page-node-id="NNElAeeF1e2WjXIAM3S6Er">同键自动覆盖，不重复</li><li data-page-node-id="4fdmnYqbjRqY1bPYU6Fzn4">SQLite WAL 支持多人并发</li></ul>
+  </div>
+
+  <div class="lane" style="left:120px;top:452px;width:1230px;height:210px;" data-page-node-id="6LXzH118mJFFVTPj27eCFc"></div>
+  <div class="lane-label" style="left:0;top:452px;width:120px;height:210px;" data-page-node-id="2gXBDeYVYr0NWN27nAPyFT"><span class="lane-name" data-page-node-id="F13h2lXtGiqGNEChVN4axX">销售担当</span><span class="lane-tag" data-page-node-id="JGPUV7i2yKc9HkA3XzH1bo">前端</span></div>
+
+  <div class="node sales" data-step="4" style="left:177px;top:468px;width:330px;height:186px;" data-page-node-id="BW131PEsfKR8ZZFR3K3PrQ">
+    <h4 data-page-node-id="tbJkTeB3tOqrI2XAHkxzk6">查往年展机 <span class="sub" data-page-node-id="Nm6U4aV5KMiieZnwer56fy">展前预调研第一步</span></h4>
+    <ul data-page-node-id="gQsn0Akg5bK56DbH5KnjYS"><li data-page-node-id="2zKjEHwGDD5mEUSCS6TXDo">按客户 / 机型 / NC 查历年数据</li><li data-page-node-id="GHUKLnvbtCNIjPzWXqtVEC">调出目标客户清单对照</li><li data-page-node-id="HwBPdrh3uBchPLCGr0peof">判断今年是否重点展机</li></ul>
+    <div class="ftip" data-page-node-id="mo2jrCSCRPNnDyaPH1WpM7">数据来源：底部数据基座 + 系统提醒</div>
+  </div>
+  <div class="node sales" data-step="5" style="left:555px;top:468px;width:330px;height:186px;" data-page-node-id="4OFxbcO0tUPkhXeX07XCWK">
+    <h4 data-page-node-id="WLGBFXw7zNjOC1FoOuli1s">展机信息调研填写 <span class="badge" data-page-node-id="ZJgB5TlRGm8B6ctKtjq2uv">核心</span> <span class="sub" data-page-node-id="xOTZOrqxszn8kFOaBykXTK">13 字段</span></h4>
+    <div class="fline" data-page-node-id="lfQjdyyEhpWpDX8pD70ZUQ"><span class="fg" data-page-node-id="VLSxEP0mAmvPMtUAlBgUIe">信息</span><span class="fv" data-page-node-id="eESKRvCGkWZS7ASmKOD3ft">展会 · 年份·区域 · 客户名称 · 担当</span></div>
+    <div class="fline" data-page-node-id="61wcHR4dHabzM8ysCl6P6O"><span class="fg" data-page-node-id="1HGG8aILmBftU2a4q57EtO">机型</span><span class="fv" data-page-node-id="WsNUi69QGhUsroN8YSILhk">机床种类 · 细分市场 · 展机数量</span></div>
+    <div class="fline" data-page-node-id="sezbPU5kYtJQrjZzl6TLK0"><span class="fg" data-page-node-id="VusC5uzczxUsnEYy8nyAzT">系统</span><span class="fv" data-page-node-id="bbkdNb0lHmWDvgokza3jr0">NC 厂家 · NC 名称</span></div>
+    <div class="fline" data-page-node-id="jf1hrXN4RjQHxc9pwQjInO"><span class="fg" data-page-node-id="FgSFP8SQzYHIeyWJ3f7DRD">配套</span><span class="fv" data-page-node-id="rJK0wzgXUfzBfUqeMMuXQj">上下料机构 · 机器人品牌 · 备注</span></div>
+    <div class="fline" data-page-node-id="OH8uN5OaQ6aL0NBuC0LUPg"><span class="fg" data-page-node-id="jiRFkIt8CVwcj6Dp8DmsU9">质量</span><span class="fv" data-page-node-id="zNG2EEYOT1ap4bQEOEqXH6">信息可信度（亲眼 / 资料 / 转述 / 待验证）</span></div>
+    <div class="ftip" data-page-node-id="e5M5kXyoK95XamnwcuU7ex">下拉为主 · 少填少错</div>
+  </div>
+  <div class="node sales" data-step="6" style="left:933px;top:468px;width:330px;height:186px;" data-page-node-id="4y8h8tk4ppbiCkFCUb4FJ7">
+    <h4 data-page-node-id="w7ET07MAAq69PKyOxqWzu0">接触介入 <span class="sub" data-page-node-id="VzgMj3ufdFIENvZIVeHZYR">拜访 + 目标 + 当前进展</span></h4>
+    <ul data-page-node-id="yzLtmnReHWxSNGgrhKHnNl"><li data-page-node-id="LO1JQ2Dnf6Im00XUGBZ6pL">拜访记录：见谁 · 聊了什么 · 时间</li><li data-page-node-id="2sXU4quSr7Ppci3zEUsINy">介入目标：争取 FANUC 选型窗口</li><li data-page-node-id="DN5y9UpTLJOzBstKHcFgRm">当前进展：方案 / 报价 / 已锁</li></ul>
+    <div class="ftip" data-page-node-id="0mpd8uj0ZK8PpmYHn0dPIi">每次介入写一条，滚进时间轴</div>
+  </div>
+
+  <div class="databar" style="left:120px;top:682px;width:1230px;height:112px;" data-page-node-id="VwjpR100KUDlWqGtHo3g0v">
+    <div class="databar-label" style="left:16px;top:14px;" data-page-node-id="bSwQ62GahQGI6W1CcwH6jw">数据基座 <span class="databar-note" data-page-node-id="UasIwaVPLjd6okiJ0Xkcjf">整体调用 · 每年固定更新</span></div>
+    <div class="data-item" style="left:16px;top:38px;width:591px;" data-page-node-id="G9CQxUdVQZelXq8KyYXf4k">
+      <h5 data-page-node-id="oNS7F0B7ClTqhcwW3QrouP">目标客户清单 <span class="badge" data-page-node-id="4TlIRF44Er80JvaTtL8mxP">每年更新</span></h5>
+      <p data-page-node-id="msG9obQ0f9ea6WdGjYFRys">重点客户 + 协议客户名单、协议占有率要求、所属担当 —— 展前锁定「谁要重点盯」</p>
+    </div>
+    <div class="data-item" style="left:623px;top:38px;width:591px;" data-page-node-id="IhBCrpCeKMH29E42lecvF1">
+      <h5 data-page-node-id="i81DN5BCAGYG6tQiHLKSbW">历年展会调研数据 <span class="badge" data-page-node-id="WZuCWggUeA4n0YdIbJmGYX">逐年沉淀</span></h5>
+      <p data-page-node-id="AGxi6NTAooaBqyC54H1UEo">往年展机信息 + 占有率 + 介入记录，供「查往年展机」和趋势对比调用</p>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<script>
+var steps=document.querySelectorAll('.edge');
+var idx=0,timer=null;
+function resetAll(){if(timer){clearInterval(timer);timer=null;}idx=0;steps.forEach(function(p){p.classList.remove('lit');});}
+function play(){resetAll();timer=setInterval(function(){if(idx>=steps.length){clearInterval(timer);timer=null;return;}if(idx>0)steps[idx-1].classList.remove('lit');steps[idx].classList.add('lit');idx++;},650);}
+
+(function(){
+  var vp=document.getElementById('viewport');
+  var stage=document.getElementById('stage');
+  var valEl=document.getElementById('zoomVal');
+  var MIN=0.2,MAX=6,s=1,tx=0,ty=0;
+  function apply(){stage.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';valEl.textContent=Math.round(s*100)+'%';}
+  function clamp(v){return Math.max(MIN,Math.min(MAX,v));}
+  function zoomAt(cx,cy,factor){
+    var r=vp.getBoundingClientRect();
+    var mx=cx-r.left,my=cy-r.top;
+    var ns=clamp(s*factor);
+    var px=(mx-tx)/s,py=(my-ty)/s;
+    tx=mx-px*ns;ty=my-py*ns;s=ns;apply();
+  }
+  vp.addEventListener('wheel',function(e){e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.12:1/1.12);},{passive:false});
+  var dragging=false,sx=0,sy=0,stx=0,sty=0;
+  vp.addEventListener('mousedown',function(e){if(e.target.closest('#zoombar'))return;dragging=true;sx=e.clientX;sy=e.clientY;stx=tx;sty=ty;vp.classList.add('grabbing');});
+  window.addEventListener('mousemove',function(e){if(!dragging)return;tx=stx+(e.clientX-sx);ty=sty+(e.clientY-sy);apply();});
+  window.addEventListener('mouseup',function(){dragging=false;vp.classList.remove('grabbing');});
+  function center(factor){var r=vp.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,factor);}
+  document.getElementById('zoomIn').onclick=function(){center(1.2);};
+  document.getElementById('zoomOut').onclick=function(){center(1/1.2);};
+  document.getElementById('zoomReset').onclick=function(){s=1;tx=0;ty=0;apply();};
+  document.getElementById('zoomFit').onclick=function(){
+    var r=vp.getBoundingClientRect();
+    var w=stage.scrollWidth,h=stage.scrollHeight;
+    var ns=clamp(Math.min(r.width/w,r.height/h)*0.96);
+    s=ns;tx=(r.width-w*ns)/2;ty=(r.height-h*ns)/2;apply();
+  };
+  window.addEventListener('load',function(){document.getElementById('zoomFit').click();});
+  apply();
+})();
+</script>
+</body>
+</html>

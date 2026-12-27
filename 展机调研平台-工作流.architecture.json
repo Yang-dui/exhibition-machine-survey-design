@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "展机调研平台 · 业务工作流",
+    "subtitle": "展会那 3 天是交付，真正的战役从展前那 3 个月就开始打响",
+    "animation": "trace",
+    "visual_preset": "fanuc",
+    "quality_profile": "showcase",
+    "viewBox": [1320, 760]
+  },
+  "lanes": [
+    { "id": "admin", "label": "主管理员 · 中后台" },
+    { "id": "system", "label": "系统 · 云端" },
+    { "id": "sales", "label": "销售担当 · 前端" },
+    { "id": "base", "label": "数据基座" }
+  ],
+  "phases": [
+    { "id": "p1", "label": "立项期（提前半年）", "fromCol": 0, "toCol": 1, "variant": "emphasis" },
+    { "id": "p2", "label": "调研期（展前 3-6 月）", "fromCol": 2, "toCol": 3 },
+    { "id": "p3", "label": "阶段性汇总（月度）", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["collect", "upload", "review", "fill", "contact", "upsert", "summarize", "export"],
+  "nodes": [
+    { "id": "collect", "lane": "admin", "col": 0, "type": "backend", "label": "收集展会", "sublabel": "锁展会清单" },
+    { "id": "upload", "lane": "admin", "col": 1, "type": "backend", "label": "上传展商名录", "sublabel": "AI 识别 MTB", "tag": "附加项" },
+    { "id": "summarize", "lane": "admin", "col": 5, "type": "backend", "label": "汇总校验", "sublabel": "实时汇总 + 校验" },
+    { "id": "export", "lane": "base", "col": 5, "type": "backend", "label": "看板导出", "sublabel": "协议对照", "tag": "占有率 / NC 排名" },
+    { "id": "remind", "lane": "system", "col": 2, "type": "cloud", "label": "定时提醒", "sublabel": "每月 1 号 cron 扫描" },
+    { "id": "upsert", "lane": "system", "col": 5, "type": "database", "label": "覆盖式写入", "sublabel": "同键自动覆盖", "tag": "SQLite WAL" },
+    { "id": "review", "lane": "sales", "col": 1, "type": "frontend", "label": "查往年展机", "sublabel": "展前预调研第一步" },
+    { "id": "fill", "lane": "sales", "col": 3, "type": "frontend", "label": "展机调研填写", "sublabel": "13 字段", "tag": "核心" },
+    { "id": "contact", "lane": "sales", "col": 5, "type": "frontend", "label": "接触介入", "sublabel": "拜访 + 目标 + 当前进展" },
+    { "id": "base_target", "lane": "base", "col": 0, "type": "database", "label": "目标客户清单", "sublabel": "每年更新" },
+    { "id": "base_history", "lane": "base", "col": 3, "type": "database", "label": "历年展会调研数据", "sublabel": "逐年沉淀", "width": 168 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "collect", "to": "upload", "variant": "emphasis" },
+    { "id": "e2", "from": "upload", "to": "collect", "variant": "dashed", "role": "branch", "label": "可选", "route": "return-left", "labelDy": 50 },
+    { "id": "e3", "from": "upload", "to": "review", "variant": "default" },
+    { "id": "e4", "from": "base_target", "to": "review", "variant": "dashed", "label": "数据支撑" },
+    { "id": "e5", "from": "review", "to": "fill", "variant": "emphasis" },
+    { "id": "e6", "from": "fill", "to": "contact", "variant": "emphasis" },
+    { "id": "e7", "from": "contact", "to": "upsert", "variant": "default", "route": "drop", "fromSide": "top", "toSide": "bottom" },
+    { "id": "e8", "from": "upsert", "to": "summarize", "variant": "default", "route": "drop", "fromSide": "top", "toSide": "bottom" },
+    { "id": "e9", "from": "summarize", "to": "export", "variant": "emphasis", "route": "outside-right", "fromSide": "right", "toSide": "right" }
+  ],
+  "cards": [
+    { "dot": "amber", "title": "Intel Inside · 成分品牌化", "items": ["联合宣传、贴标露出", "让隐藏系统变成买点"] },
+    { "dot": "amber", "title": "本钢 EVI · 供应商先期介入", "items": ["技术前置介入研发", "帮客户选型降本锁定设计"] },
+    { "dot": "amber", "title": "DeanHouston · 写进规格书", "items": ["选型阶段写进规格", "从可选变默认"] }
+  ]
+}
